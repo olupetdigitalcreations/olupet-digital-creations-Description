@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | OLUPET DIGITAL CREATIONS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            color: #174ea6;
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #174ea6;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .review-card {
+            background: #f2f5fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .status {
+            text-align: center;
+            margin: 12px 0;
+        }
+      .admin-container {
+    max-width: 850px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.admin-container h1 {
+    background: linear-gradient(135deg, #174ea6, #4285f4);
+    color: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.admin-container h2 {
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+.review-card {
+    background: #f5f8ff;
+    border: 1px solid #dce6f7;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+}
+
+.review-card button {
+    width: 48%;
+    display: inline-block;
+    margin-right: 1%;
+}
+
+#logoutButton {
+    background: #d93025;
+    margin-top: 25px;
+}
+
+#adminMessage {
+    font-weight: bold;
+    color: #174ea6;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .admin-container {
+        margin: 10px auto;
+        padding: 18px;
+    }
+
+    .review-card button {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
+      .stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.stat-card {
+    background: #eaf1ff;
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #d5e2fa;
+}
+
+.stat-card h3 {
+    color: #174ea6;
+    font-size: 14px;
+}
+
+.stat-card p {
+    color: #174ea6;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+  }
+    </style>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<div class="admin-container">
+    <h1>OLUPET DIGITAL CREATIONS</h1>
+    <h2>Admin Dashboard</h2>
+
+    <div id="loginSection">
+        <h3>Admin Login</h3>
+
+        <input type="email" id="adminEmail"
+            placeholder="Admin email">
+
+        <input type="password" id="adminPassword"
+            placeholder="Admin password">
+
+        <button id="loginButton">Login</button>
+    </div>
+
+    <p class="status" id="adminMessage"></p>
+
+<div id="dashboardSection" hidden>
+
+    <h2>📊 Dashboard Overview</h2>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Reviews</h3>
+            <p id="totalReviews">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Reviews</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved Reviews</h3>
+            <p id="approvedCount">0</p>
+        </div>
+
+    </div>
+
+    <h3>Pending Customer Reviews</h3>
+        <div id="pendingReviews"></div>
+
+  <hr>
+
+<h3>📩 Customer Enquiries</h3>
+<div id="customerMessages">
+    Loading enquiries...
+</div>
+  
+        <button id="logoutButton">Logout</button>
+    </div>
+</div>
+
+  <script>
+const SUPABASE_URL = "https://yfzhycioefqcdrujviwi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PirSwV53PbzOX29iQYzpcA_6AClkP46";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const ADMIN_UID = "6b2b382d-78a9-4a7d-8e75-75cc64149b9f";
+
+const loginSection = document.getElementById("loginSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const adminMessage = document.getElementById("adminMessage");
+
+document.getElementById("loginButton").addEventListener("click", async () => {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    adminMessage.textContent = "Checking login...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        adminMessage.textContent = "Login failed. Check your details.";
+        return;
+    }
+
+    if (data.user.id !== ADMIN_UID) {
+        await supabaseClient.auth.signOut();
+        adminMessage.textContent = "Access denied. Admin account only.";
+        return;
+    }
+
+    loginSection.hidden = true;
+    dashboardSection.hidden = false;
+  loadPendingReviews();
+  loadStatistics();
+    adminMessage.textContent = "Welcome, Admin!";
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    dashboardSection.hidden = true;
+    loginSection.hidden = false;
+    adminMessage.textContent = "You have logged out.";
+});
+
+    async function loadPendingReviews() {
+    const container = document.getElementById("pendingReviews");
+
+    container.textContent = "Loading reviews...";
+
+    const { data, error } = await supabaseClient
+        .from("customer_reviews")
+        .select("id, customer_name, rating, review_message")
+        .eq("approved", false)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        container.textContent = "Unable to load reviews.";
+        console.error(error);
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+        container.textContent = "No pending reviews right now.";
+        return;
+    }
+
+    data.forEach(review => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const name = document.createElement("h3");
+        name.textContent = review.customer_name;
+
+        const rating = document.createElement("p");
+        rating.textContent = "⭐".repeat(review.rating);
+
+        const message = document.createElement("p");
+        message.textContent = review.review_message;
+
+        const approveButton = document.createElement("button");
+approveButton.textContent = "Approve Review";
+approveButton.onclick = () => updateReview(review.id, true);
+
+const rejectButton = document.createElement("button");
+rejectButton.textContent = "Reject Review";
+rejectButton.style.background = "#d93025";
+rejectButton.onclick = () => updateReview(review.id, false);
+
+card.append(name, rating, message, approveButton, rejectButton);
+container.appendChild(card);
+    });
+    }
+    async function loadCustomerMessages() {
+    const container = document.getElementById("customerMessages");
+
+    container.textContent = "Loading enquiries...";
+
+    const { data, error } = await supabaseClient
+        .from("customer_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        container.textContent = "Error: " + error.message;
+        console.error(error);
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+        container.textContent = "No customer enquiries yet.";
+        return;
+    }
+
+    data.forEach(message => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const name = document.createElement("h3");
+        name.textContent = message.customer_name;
+
+        const email = document.createElement("p");
+        email.textContent = "Email: " + message.customer_email;
+
+        const content = document.createElement("p");
+        content.textContent = message.message;
+
+        const date = document.createElement("small");
+        date.textContent = new Date(message.created_at).toLocaleString();
+
+        card.append(name, email, content, date);
+        container.appendChild(card);
+    });
+    }
+    
+
+    async function updateReview(reviewId, approved) {
+    const action = approved ? "approve" : "reject";
+
+    if (!confirm(`Are you sure you want to ${action} this review?`)) {
+        return;
+    }
+
+    if (approved) {
+        const { error } = await supabaseClient
+            .from("customer_reviews")
+            .update({ approved: true })
+            .eq("id", reviewId);
+
+        if (error) {
+            alert("Could not approve review.");
+            console.error(error);
+            return;
+        }
+
+        alert("Review approved successfully!");
+    } else {
+        const { error } = await supabaseClient
+            .from("customer_reviews")
+            .delete()
+            .eq("id", reviewId);
+
+        if (error) {
+            alert("Could not delete review.");
+            console.error(error);
+            return;
+        }
+
+        alert("Review rejected and deleted.");
+    }
+
+    loadPendingReviews();
+      loadStatistics();
+      loadCustomerMessages();
+  }
+
+    async function loadStatistics() {
+    const { count: total, error: totalError } =
+        await supabaseClient
+        .from("customer_reviews")
+        .select("*", { count: "exact", head: true });
+
+    const { count: pending, error: pendingError } =
+        await supabaseClient
+        .from("customer_reviews")
+        .select("*", { count: "exact", head: true })
+        .eq("approved", false);
+
+    const { count: approved, error: approvedError } =
+        await supabaseClient
+        .from("customer_reviews")
+        .select("*", { count: "exact", head: true })
+        .eq("approved", true);
+
+    if (totalError || pendingError || approvedError) {
+        console.error("Statistics error:", totalError || pendingError || approvedError);
+        return;
+    }
+
+    document.getElementById("totalReviews").textContent = total;
+    document.getElementById("pendingCount").textContent = pending;
+    document.getElementById("approvedCount").textContent = approved;
+    }
+    
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLUPET DIGITAL CREATIONS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f8ff;
+      color: #202b45;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #173b78;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 25px;
+    }
+
+    nav {
+      background: #ffffff;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #173b78;
+      text-decoration: none;
+      margin: 8px;
+      font-weight: bold;
+    }
+
+    .hero {
+      padding: 65px 20px;
+      text-align: center;
+      background: #dceaff;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      margin-bottom: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #173b78;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .services {
+      display: grid;
+      gap: 18px;
+      max-width: 700px;
+      margin: 25px auto;
+    }
+
+    .service-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    footer {
+      background: #173b78;
+      color: white;
+      text-align: center;
+      padding: 22px;
+    }
+    
+.contact-links i {
+    font-size: 32px;
+    margin-right: 12px;
+    vertical-align: middle;
+      }
+    
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    margin: 8px 0;
+    background: #f0f5ff;
+    color: #174ea6;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-links a:hover {
+    background: #174ea6;
+    color: white;
+}
+
+.contact-links a i {
+    font-size: 32px;
+      }
+    
+.service-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.service-card a {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #174ea6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.service-card a:hover {
+    background: #0d3270;
+      }
+    
+/* CUSTOMER REVIEW FORM */
+
+.review-form {
+    background: white;
+    padding: 25px;
+    margin: 25px auto;
+    border-radius: 15px;
+    max-width: 550px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.review-form h3 {
+    color: #174ea6;
+    margin-bottom: 20px;
+}
+
+#customerReviewForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#customerReviewForm input,
+#customerReviewForm select,
+#customerReviewForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#customerReviewForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#customerReviewForm button {
+    background: #174ea6;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#customerReviewForm button:hover {
+    background: #0d3270;
+}
+
+#customerMessageForm {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+#customerMessageForm input,
+#customerMessageForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #d5dce8;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+#customerMessageForm input:focus,
+#customerMessageForm textarea:focus {
+    border-color: #174ea6;
+    box-shadow: 0 0 5px rgba(23, 78, 166, 0.2);
+}
+
+#customerMessageForm textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#customerMessageForm button {
+    width: 100%;
+    padding: 14px;
+    background: #174ea6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#customerMessageForm button:hover {
+    background: #0d3475;
+    }
+      
+      
+#about {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    text-align: center;
+}
+
+#about h2 {
+    color: #174ea6;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+#about h3 {
+    color: #174ea6;
+    margin-top: 25px;
+}
+
+#about p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+    #about {
+        margin: 20px 10px;
+        padding: 25px 18px;
+    }
+
+    #about h2 {
+        font-size: 25px;
+    }
+    }
+    .hero {
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.35)
+    ), url("images/hero-background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+    border-radius: 15px;
+    }
+    
+  </style>
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>OLUPET DIGITAL CREATIONS</h1>
+    <p>Creativity Meets Professionalism</p>
+  </header>
+
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+
+  <div class="hero" id="home">
+    <h2>Welcome to OLUPET DIGITAL CREATIONS</h2>
+    <p>Creative designs and professional document services.</p>
+    <a href="#services" class="button">Explore Our Services</a>
+  </div>
+
+<section id="about">
+    <h2>About Us</h2>
+
+    <p>
+        Welcome to OLUPET DIGITAL CREATIONS!
+    </p>
+
+    <p>
+        We are a creative digital brand passionate about
+        turning ideas into attractive designs and well-presented
+        documents.
+    </p>
+
+    <p>
+        Our services include graphic design, typing and
+        professional document formatting. We focus on
+        creativity, quality and customer satisfaction.
+    </p>
+
+    <p>
+        Our mission is to help individuals, businesses and
+        organisations present their ideas beautifully and
+        professionally.
+    </p>
+
+    <h3>Our Commitment</h3>
+    <p>
+        Creativity. Quality. Reliability.
+        Your ideas, our creativity!
+    </p>
+</section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+
+    <div class="services">
+      <div class="service-card">
+        <h3>🎨 Graphic Design</h3>
+        <p>Creative flyers, banners, invitations and more.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>📝 Typing & Formatting</h3>
+        <p>Professional typing and document formatting.</p>
+      </div>
+    </div>
+  </section>
+  
+<section id="portfolio">
+  <h2>Our Portfolio</h2>
+  <p>Explore some of our creative projects.</p>
+
+
+<h3>🎨 Graphic Design Projects</h3>
+
+<div class="services">
+
+    <div class="service-card">
+      <img src="images/design1.jpg" alt="Christmas flyer">
+      <h3>Christmas Greeting Flyer</h3>
+      <p>Church design sample</p>
+      <a href="images/design1.jpg" target="_blank">View Sample</a>
+    </div>
+
+    <div class="service-card">
+      <img src="images/design2.jpg" alt="Church activities">
+      <h3>2027 Church Activities</h3>
+      <p>Programme design</p>
+      <a href="images/design2.jpg" target="_blank">View Sample</a>
+    </div>
+
+    <div class="service-card">
+      <img src="images/design3.jpg" alt="Unit leaders programme">
+      <h3>2027 Unit Leaders</h3>
+      <p>Information design</p>
+      <a href="images/design3.jpg" target="_blank">View Sample</a>
+    </div>
+
+    <div class="service-card">
+      <img src="images/design4.jpg" alt="Order of service">
+      <h3>Power Service</h3>
+      <p>Order of service design</p>
+      <a href="images/design4.jpg" target="_blank">View Sample</a>
+    </div>
+
+    <div class="service-card">
+      <img src="images/design5.jpg" alt="MIELUO WORLD">
+      <h3>MIELUO WORLD</h3>
+      <p>Brand promotional design</p>
+      <a href="images/design5.jpg" target="_blank">View Sample</a>
+    </div>
+
+    <div class="service-card">
+      <img src="images/design6.jpg" alt="Birthday flyer">
+      <h3>Birthday Celebration</h3>
+      <p>Personal commission</p>
+      <a href="images/design6.jpg" target="_blank">View Sample</a>
+    </div>
+
+</div>
+
+
+  <h3>📝 Writing & Document Portfolio</h3>
+  <p>Our writing and document samples will appear here.</p>
+  
+<h3>✍️ Writing & Document Projects</h3>
+
+<div class="services">
+
+    
+<div class="service-card">
+    <img src="images/business-letter.png"
+         alt="Business Enquiry Letter">
+    <h3>Business Enquiry Letter</h3>
+    <p>Professional business correspondence.</p>
+    <a href="images/business-letter.png"
+       target="_blank">View Sample</a>
+</div>
+
+<div class="service-card">
+    <img src="images/welcome-speech.png"
+         alt="Professional Welcome Speech">
+    <h3>Professional Welcome Speech</h3>
+    <p>Elegant speech writing for special events.</p>
+    <a href="images/welcome-speech.png"
+       target="_blank">View Sample</a>
+</div>
+
+<div class="service-card">
+    <img src="images/document-formatting.png"
+         alt="Document Formatting Sample">
+    <h3>Document Formatting</h3>
+    <p>Neat and professional document presentation.</p>
+    <a href="images/document-formatting.png"
+       target="_blank">View Sample</a>
+</div>
+
+  
+</section>
+
+  
+<section id="testimonials">
+
+    <h2>⭐ What Our Customers Say</h2>
+
+    <p>
+        We value every customer and every experience.
+        Your feedback inspires us to do better.
+    </p>
+
+<div id="approvedReviews" class="services">
+    <p>Loading customer reviews...</p>
+</div>
+
+  
+<div class="review-form">
+
+    <h3>Leave Us a Review ⭐</h3>
+
+    <form id="customerReviewForm">
+
+        <input
+            type="text"
+            id="reviewName"
+            placeholder="Your Name"
+            required
+        >
+
+        <select id="reviewRating" required>
+            <option value="">Choose Your Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Needs Improvement</option>
+        </select>
+
+        <textarea
+            id="reviewMessage"
+            placeholder="Write your review..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Review</button>
+
+    </form>
+
+</div>
+
+</section>
+
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Interested in our services? Get in touch!</p>
+
+    <h3>📩 Send Us an Enquiry</h3>
+
+<form id="customerMessageForm">
+
+    <input
+        type="text"
+        id="customerName"
+        placeholder="Your Name"
+        required
+    >
+
+    <input
+        type="email"
+        id="customerEmail"
+        placeholder="Your Email Address"
+        required
+    >
+
+    <textarea
+        id="customerMessage"
+        placeholder="How can we help you?"
+        required
+    ></textarea>
+
+    <button type="submit">Send Enquiry</button>
+
+</form>
+    
+
+<div class="contact-links">
+
+    <p>
+        <a href="mailto:olupetdigitalcreations01@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            Send us an Email
+        </a>
+    </p>
+
+    <p>
+        <a href="https://t.me/olupetdigitals01" target="_blank">
+            <i class="fa-brands fa-telegram"></i>
+            Chat with us on Telegram
+        </a>
+    </p>
+
+    <p>
+        <a href="https://pin.it/1MzJjVQEz" target="_blank">
+            <i class="fa-brands fa-pinterest"></i>
+            View our Designs on Pinterest
+        </a>
+    </p>
+
+</div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 OLUPET DIGITAL CREATIONS</p>
+    <p>All Rights Reserved.</p>
+  </footer>
+
+  
+<script>
+  
+  const SUPABASE_URL = "https://yfzhycioefqcdrujviwi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PirSwV53PbzOX29iQYzpcA_6AClkP46";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+document.getElementById("customerReviewForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("reviewName").value.trim();
+    const rating = Number(document.getElementById("reviewRating").value);
+    const message = document.getElementById("reviewMessage").value.trim();
+
+    const { error } = await supabaseClient
+        .from("customer_reviews")
+        .insert([{
+            customer_name: name,
+            rating: rating,
+            review_message: message,
+            approved: false
+        }]);
+
+    if (error) {
+        alert("Review submission failed. Please try again.");
+        console.error(error);
+    } else {
+        alert("Thank you! Your review is awaiting approval.");
+        document.getElementById("customerReviewForm").reset();
+    }
+});
+
+  async function loadApprovedReviews() {
+    const container = document.getElementById("approvedReviews");
+
+    const { data, error } = await supabaseClient
+        .from("customer_reviews")
+        .select("customer_name, rating, review_message, created_at")
+        .eq("approved", true)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        container.textContent = "Unable to load reviews. Please try again later.";
+        console.error(error);
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (data.length === 0) {
+        container.textContent = "No approved reviews yet. Be the first to share your experience!";
+        return;
+    }
+
+    data.forEach(review => {
+        const card = document.createElement("div");
+        card.className = "service-card";
+
+        const name = document.createElement("h3");
+        name.textContent = "💬 " + review.customer_name;
+
+        const stars = document.createElement("p");
+        stars.textContent = "⭐".repeat(review.rating);
+
+        const message = document.createElement("p");
+        message.textContent = review.review_message;
+
+        card.append(name, stars, message);
+        container.appendChild(card);
+    });
+}
+
+loadApprovedReviews();
+
+  document.getElementById("customerMessageForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const message = document.getElementById("customerMessage").value.trim();
+
+    const { error } = await supabaseClient
+        .from("customer_messages")
+        .insert([{
+            customer_name: name,
+            customer_email: email,
+            message: message
+        }]);
+
+    if (error) {
+    alert("Error: " + error.message);
+    console.error("Enquiry error:", error);
+    return;
+}
+
+    alert("Thank you! Your enquiry has been sent successfully.");
+
+    document.getElementById("customerMessageForm").reset();
+});
+</script>
+
+</body>
+</html>
