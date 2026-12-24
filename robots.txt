@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olupetdigitalcreations.github.io/olupet-digital-creations-Description/sitemap.xml
