@@ -312,6 +312,25 @@
     border-radius: 15px;
     }
     
+.see-more-reviews {
+    display: block;
+    margin: 25px auto;
+    padding: 12px 28px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.see-more-reviews:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+  }
+    
   </style>
 
   
@@ -641,47 +660,9 @@ if (error) {
     document.getElementById("customerReviewForm").reset();
 }
 });
-
-  async function loadApprovedReviews() {
-    const container = document.getElementById("approvedReviews");
-
-    const { data, error } = await supabaseClient
-        .from("customer_reviews")
-        .select("customer_name, rating, review_message, created_at")
-        .eq("approved", true)
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        container.textContent = "Unable to load reviews. Please try again later.";
-        console.error(error);
-        return;
-    }
-
-    container.innerHTML = "";
-
-    if (data.length === 0) {
-        container.textContent = "No approved reviews yet. Be the first to share your experience!";
-        return;
-    }
-
-    data.forEach(review => {
-        const card = document.createElement("div");
-        card.className = "service-card";
-
-        const name = document.createElement("h3");
-        name.textContent = "💬 " + review.customer_name;
-
-        const stars = document.createElement("p");
-        stars.textContent = "⭐".repeat(review.rating);
-
-        const message = document.createElement("p");
-        message.textContent = review.review_message;
-
-        card.append(name, stars, message);
-        container.appendChild(card);
-    });
-}
-
+let approvedReviewsData = [];
+let visibleApprovedReviews = 3;
+  
 loadApprovedReviews();
 
   document.getElementById("customerMessageForm")
@@ -702,7 +683,79 @@ loadApprovedReviews();
 
     if (error) {
     showNotification("Error: " + error.message, "error");
-    console.error("Enquiry error:", error);
+    console.error("Enquiry erro
+async function loadApprovedReviews() {
+    const container = document.getElementById("approvedReviews");
+
+    const { data, error } = await supabaseClient
+        .from("customer_reviews")
+        .select("customer_name, rating, review_message, created_at")
+        .eq("approved", true)
+        .order("created_at", { ascending: false })
+        .limit(10);
+
+    if (error) {
+        container.textContent = "Unable to load reviews. Please try again later.";
+        console.error(error);
+        return;
+    }
+
+    approvedReviewsData = data || [];
+    visibleApprovedReviews = 3;
+
+    renderApprovedReviews();
+}
+
+function renderApprovedReviews() {
+    const container = document.getElementById("approvedReviews");
+
+    container.innerHTML = "";
+
+    if (approvedReviewsData.length === 0) {
+        container.textContent =
+            "No approved reviews yet. Be the first to share your experience!";
+        return;
+    }
+
+    approvedReviewsData
+        .slice(0, visibleApprovedReviews)
+        .forEach(review => {
+            const card = document.createElement("div");
+            card.className = "service-card";
+
+            const name = document.createElement("h3");
+            name.textContent = "💬 " + review.customer_name;
+
+            const stars = document.createElement("p");
+            stars.textContent = "⭐".repeat(review.rating);
+
+            const message = document.createElement("p");
+            message.textContent = review.review_message;
+
+            card.append(name, stars, message);
+            container.appendChild(card);
+        });
+
+    if (visibleApprovedReviews < approvedReviewsData.length) {
+        const button = document.createElement("button");
+
+        button.textContent = "See More Reviews ↓";
+        button.type = "button";
+        button.className = "see-more-reviews";
+
+        button.addEventListener("click", () => {
+            visibleApprovedReviews = Math.min(
+                visibleApprovedReviews + 3,
+                approvedReviewsData.length
+            );
+
+            renderApprovedReviews();
+        });
+
+        container.appendChild(button);
+    }
+}
+r:", error);
     return;
 }
 
