@@ -632,14 +632,14 @@ document.getElementById("customerReviewForm")
             review_message: message,
             approved: false
         }]);
-
-    if (error) {
-        alert("Review submission failed. Please try again.");
-        console.error(error);
-    } else {
-        alert("Thank you! Your review is awaiting approval.");
-        document.getElementById("customerReviewForm").reset();
-    }
+  
+if (error) {
+    showNotification("Review submission failed. Please try again.", "error");
+    console.error(error);
+} else {
+    showNotification("Thank you! Your review has been submitted.", "success");
+    document.getElementById("customerReviewForm").reset();
+}
 });
 
   async function loadApprovedReviews() {
@@ -701,15 +701,52 @@ loadApprovedReviews();
         }]);
 
     if (error) {
-    alert("Error: " + error.message);
+    showNotification("Error: " + error.message, "error");
     console.error("Enquiry error:", error);
     return;
 }
 
-    alert("Thank you! Your enquiry has been sent successfully.");
+showNotification("Thank you! Your enquiry has been sent successfully.", "success");
 
-    document.getElementById("customerMessageForm").reset();
+document.getElementById("customerMessageForm").reset();
 });
+  function showNotification(message, type = "success") {
+    let notification = document.getElementById("site-notification");
+
+    if (!notification) {
+        notification = document.createElement("div");
+        notification.id = "site-notification";
+        document.body.appendChild(notification);
+    }
+
+    notification.textContent = message;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        max-width: 320px;
+        padding: 16px 20px;
+        border-radius: 10px;
+        color: white;
+        background: ${type === "error" ? "#dc3545" : "#198754"};
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 99999;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+    `;
+
+    clearTimeout(window.notificationTimer);
+
+    window.notificationTimer = setTimeout(() => {
+        notification.style.opacity = "0";
+
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    }, 3500);
+    }
 </script>
 
 </body>
