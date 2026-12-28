@@ -684,7 +684,8 @@ let visibleApprovedReviews = 3;
   
 loadApprovedReviews();
 
-  document.getElementById("customerMessageForm")
+  
+document.getElementById("customerMessageForm")
 .addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -701,8 +702,15 @@ loadApprovedReviews();
         }]);
 
     if (error) {
-    showNotification("Error: " + error.message, "error");
-    console.error("Enquiry erro
+        showNotification("Error: " + error.message, "error");
+        console.error("Enquiry error:", error);
+        return;
+    }
+
+    this.reset();
+    showNotification("Your message has been sent successfully!", "success");
+});
+
 async function loadApprovedReviews() {
     const container = document.getElementById("approvedReviews");
 
@@ -774,6 +782,7 @@ function renderApprovedReviews() {
         container.appendChild(button);
     }
 }
+
 
 showNotification("Thank you! Your enquiry has been sent successfully.", "success");
 
