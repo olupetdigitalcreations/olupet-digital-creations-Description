@@ -672,7 +672,7 @@ document.getElementById("customerReviewForm")
         }]);
   
 if (error) {
-    showNotification("Review submission failed. Please try again.", "error");
+showNotification("Review submission failed: " + error.message, "error");
     console.error(error);
 } else {
     showNotification("Thank you! Your review has been submitted.", "success");
