@@ -4,48 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Flyers | OLUPET DIGITAL CREATIONS</title>
+
+    <title>School Flyers Gallery | OLUPET DIGITAL CREATIONS</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
+            font-family: Georgia, serif;
             background: #f4f7ff;
-            color: #222;
+            color: #193d73;
         }
 
         header {
-            text-align: center;
-            padding: 25px 10px;
-            background: #244b9b;
+            background: #193d73;
             color: white;
-            border-radius: 12px;
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin: 0 0 15px;
+        }
+
+        header p {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .container {
+            padding: 20px;
         }
 
         .back {
             display: inline-block;
-            margin: 20px 0;
-            color: #244b9b;
+            color: #193d73;
             font-weight: bold;
             text-decoration: none;
+            margin-bottom: 25px;
         }
 
         h2 {
             text-align: center;
-            color: #244b9b;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 17px;
         }
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
-        .gallery img {
-            width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px #0002;
+        .design-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px #0002;
+            text-align: center;
+        }
+
+        .design-card img {
+            width: 85%;
+            height: auto;
+            border-radius: 5px;
+            object-fit: contain;
+        }
+
+        .design-card h3 {
+            margin: 15px 0 5px;
+            font-size: 19px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 10px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 350px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -53,22 +102,39 @@
 <body>
 
     <header>
-        <h1>School Flyer Designs</h1>
-        <p>Creative designs for schools and educational organisations.</p>
+        <h1>OLUPET DIGITAL CREATIONS</h1>
+        <p>School Flyers Gallery</p>
     </header>
 
-    <a class="back" href="index.html#portfolio">← Back to Categories</a>
+    <div class="container">
 
-    <h2>Our School Flyer Collection</h2>
+        <a class="back" href="index.html#portfolio">
+            ← Back to Categories
+        </a>
 
-    <div class="gallery">
+        <h2>Our School Flyer Designs</h2>
 
-        <img src="rehoboth-back-to-school.jpg.png"
-             alt="Rehoboth Back to School Flyer">
+        <p class="description">
+            Explore our creative school flyers, educational adverts and designs.
+        </p>
 
-        <!-- Add more school flyer images here -->
+        <div class="gallery">
+
+            <div class="design-card">
+                <img
+                    src="rehoboth-back-to-school.jpg.png"
+                    alt="Rehoboth Model School Back to School Flyer">
+
+                <h3>Rehoboth Back to School</h3>
+            </div>
+
+        </div>
 
     </div>
+
+    <footer>
+        © 2027 OLUPET DIGITAL CREATIONS
+    </footer>
 
 </body>
 </html>
