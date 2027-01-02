@@ -95,6 +95,31 @@
                 grid-template-columns: 1fr;
             }
         }
+        .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
     </style>
 </head>
 
@@ -120,7 +145,11 @@
         <div class="gallery">
 
 <div class="design-card">
-    <img src="events 1.png" alt="Conference and Seminar Poster Design">
+    <img
+    src="events 1.png"
+    alt="Conference and Seminar Poster Design"
+    onclick="openLightbox(this.src)"
+    style="cursor:pointer;">
     <h3>Conference / Seminar Poster</h3>
 </div>
 
@@ -131,6 +160,20 @@
     <footer>
         © 2027 OLUPET DIGITAL CREATIONS
     </footer>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-image" src="" alt="Full-screen event poster">
+</div>
 
+<script>
+function openLightbox(imageSrc) {
+    document.getElementById("lightbox-image").src = imageSrc;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
 </body>
 </html>
