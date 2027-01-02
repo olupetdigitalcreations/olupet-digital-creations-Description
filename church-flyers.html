@@ -73,6 +73,31 @@ footer {
     text-align: center;
     padding: 20px;
 }
+    .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    }
 </style>
 </head>
 
@@ -95,17 +120,17 @@ Explore our creative church programmes, services and event flyers.
 <div class="gallery">
 
 <div class="design">
-<img src="design2.jpg" alt="2027 Church Activities Flyer">
+<img src="design2.jpg" alt="2027 Church Activities Flyer" onclick="openLightbox(this.src)" style="cursor:pointer;">
 <h3>Church Activities</h3>
 </div>
 
 <div class="design">
-<img src="design3.jpg" alt="2027 Unit Leaders Flyer">
+<img src="design3.jpg" alt="2027 Unit Leaders Flyer" onclick="openLightbox(this.src)" style="cursor:pointer;">
 <h3>Unit Leaders</h3>
 </div>
 
 <div class="design">
-<img src="design4.jpg" alt="Power Service Flyer">
+<img src="design4.jpg" alt="Power Service Flyer" onclick="openLightbox(this.src)" style="cursor:pointer;">
 <h3>Power Service</h3>
 </div>
 
@@ -116,6 +141,23 @@ Explore our creative church programmes, services and event flyers.
 <footer>
 © 2027 OLUPET DIGITAL CREATIONS
 </footer>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
 
+    <span class="lightbox-close">&times;</span>
+
+    <img id="lightbox-image" src="" alt="Full-screen flyer">
+
+</div>
+
+<script>
+function openLightbox(imageSrc) {
+    document.getElementById("lightbox-image").src = imageSrc;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
 </body>
 </html>
